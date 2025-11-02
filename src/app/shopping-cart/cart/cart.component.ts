@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { Item as CartItem } from '../models/Item';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { CartService } from '../cart.service';
 
 
 @Component({
@@ -12,38 +13,45 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './cart.component.css'
 })
 export class CartComponent {
- cartItems = [
-    { name: 'rose', price: 15, quantity: 2, image: '/assets/images/rose.jpg' },
-    { name: 'lotus', price: 30, quantity: 4, image: '/assets/images/lotus.jpg' },
-  ];
-  totalAmount = 0;
+ cartItems: CartItem[] = [];
+  totalPrice = 0;
 
+  constructor(private cartService: CartService) {}
   ngOnInit(): void {
+    this.loadCart();
+  }
+
+  loadCart() {
+    
+    this.totalPrice = this.cartService.getTotalPrice();
+    this.cartItems = this.cartService.getCartItems();
+    
+    
+  }
+  // ✅ Update total price when quantity changes
+  updateTotal(): void {
+    this.totalPrice = this.cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    this.saveCart();
+  }
+
+  removeItem(id: number): void {
+    this.cartItems = this.cartItems.filter(item => item.productId !== id);
     this.updateTotal();
   }
-  constructor() {}
-
-  loadCart() {}
-
-   removeItem(index: number) {
-    this.cartItems.splice(index, 1);
+    updateQuantity(id: number, quantity: number): void {
+    this.cartService.updateQuantity(id, quantity);
+    this.loadCart();
   }
 
-  // 🔄 Recalculate total when quantity changes
-  getCartTotal(): number {
-    return this.cartItems.reduce(
-      (sum, item) => sum + item.price * item.quantity,
-      0
-    );
-  }
-
-  // 🧹 Clear all products
-  clearCart() {
+  // ✅ Clear all items
+  clearCart(): void {
     this.cartItems = [];
+    this.totalPrice = 0;
+    sessionStorage.removeItem('cart');
   }
 
-  // (Optional) update UI on manual quantity change
-  updateTotal() {
-    this.cartItems = [...this.cartItems];
+  // ✅ Save updated cart back to sessionStorage
+  private saveCart(): void {
+    sessionStorage.setItem('cart', JSON.stringify(this.cartItems));
   }
 }

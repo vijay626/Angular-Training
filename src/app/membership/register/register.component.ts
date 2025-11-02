@@ -39,18 +39,10 @@ export class RegisterComponent {
    constructor() {  }
  
  
-  onSubmit(formData: any) {
-  console.log('Form Data:', formData);
-  localStorage.setItem('customerData', JSON.stringify(formData));
-  alert('Data saved to local storage!');
-}
-
-ngOnInit() {
-  const cachedData = localStorage.getItem('customerData');
-  if (cachedData) {
-    this.model = JSON.parse(cachedData);
+  onSubmit(form: any): void {
+       this.submitted=true;
+       console.log('you submitted value:', form);
   }
-}
  
   showCustomer(form:any){
          return form && form.controls['firstName'] && form.controls['firstName'].value;

@@ -4,6 +4,6 @@ export class Item {
     public title: string,
     public price: number,
     public quantity: number,
-    public imageUrl: string
+    public imageurl: string
   ) {}
 }
