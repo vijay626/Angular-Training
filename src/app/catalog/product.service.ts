@@ -29,6 +29,12 @@ export class ProductService {
     this.products.push(product);
     return product;
   }
+   getProductById(id:number):any
+  { 
+    console.log("selected product id="+ id);
+    //return {id:6,title:'Lily',description:"wedding Flower",unitPrice:10, quantity:2300,likes:76,imageUrl:"./assets/images/gerbera.jpg"};
+   return this.products.find((p:any)=>{ return p.id ==id});
+  }
 
   update(product: Product): Product {
     const index = this.products.findIndex(p => p.id === product.id);
@@ -40,6 +46,12 @@ export class ProductService {
   
   delete(id: number): void {
     this.products = this.products.filter(p => p.id !== id);
+  }
+  updateProduct(prod:any):void
+  {
+    let index=this.products.findIndex((p:any)=> p.id==prod.id);
+    if(index != -1)
+     this.products[index]=prod;
   }
   } 
 

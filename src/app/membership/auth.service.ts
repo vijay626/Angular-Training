@@ -8,7 +8,7 @@ export class AuthService {
 
     //Access rest API /DB to validate user credentials
     
-    if (user === 'ravi.tambade@transflower.in' && password === 'seed') {
+    if (user === 'vijay@gmail.com' && password === 'seed') {
       this.status=true;
       console.log("checked True");
       localStorage.setItem('username', user);

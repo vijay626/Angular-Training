@@ -1,0 +1,102 @@
+/* 🌸 Page Container */
+.container {
+  margin-top: 120px; /* Keeps below the fixed header */
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+}
+
+/* 🌺 Page Heading */
+h2 {
+  text-align: center;
+  color: #e84393;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* 🌼 New Product Link */
+a {
+  display: inline-block;
+  margin: 0 auto;
+  background-color: #e84393;
+  color: white;
+  padding: 8px 20px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+  margin-left: 20px;
+}
+
+a:hover {
+  background-color: #d63384;
+  text-decoration: none;
+}
+
+/* 🌹 Product Cards */
+.card {
+  border: none;
+  border-radius: 15px;
+  background-color: #fef6fb;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-align: center;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* 🌸 Product Image */
+.card img {
+  margin: 15px 0;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* 🌻 Product Title */
+.card-title {
+  color: #e84393;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* 🌿 Product Details */
+.card-text {
+  color: #555;
+  font-size: 14px;
+  margin: 8px 0 12px;
+}
+
+/* 🩷 Details Button */
+button {
+  background-color: #e84393;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  font-size: 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #d63384;
+}
+
+/* 🌼 Responsive Design */
+@media (max-width: 768px) {
+  h2 {
+    font-size: 24px;
+  }
+
+  a {
+    display: block;
+    margin: 10px auto;
+    text-align: center;
+  }
+
+  .card {
+    margin-bottom: 20px;
+  }
+}

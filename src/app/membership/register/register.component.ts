@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { Customer } from '../models/customer';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { NavigationEnd, Router } from '@angular/router';
 
 @Component({
   selector: 'app-register',
@@ -11,7 +12,7 @@ import { CommonModule } from '@angular/common';
   styleUrl: './register.component.css'
 })
 export class RegisterComponent {
-   
+    isLoggedIn = false;
   submitted = false;
   locations = ['Pune','Mumbai','Delhi','Bangalore','Nashik','Chennai'];
   memberShips = [
@@ -36,12 +37,29 @@ export class RegisterComponent {
                      new Date(1975,18,8),this.locations[0],
                      this.memberShips[1].value,
                      false,this.socialStatus);
-   constructor() {  }
- 
- 
+  
+   constructor(private router: Router) {
+     this.router.events.subscribe(event => {
+       if (event instanceof NavigationEnd) {
+         this.checkLoginStatus(); // re-check after every navigation
+       }
+     });
+   }
+ ngOnInit(): void {
+    this.checkLoginStatus();
+
+    // Listen for storage change events (across tabs)
+    window.addEventListener('storage', () => this.checkLoginStatus());
+  }
+  checkLoginStatus(): void {
+    // Always read from localStorage (persistent)
+    const status = localStorage.getItem('isLoggedIn');
+    this.isLoggedIn = status === 'true';
+  }
   onSubmit(form: any): void {
        this.submitted=true;
-       console.log('you submitted value:', form);
+       localStorage.setItem('isLoggedIn', 'true');
+       this.router.navigate(['/login']);
   }
  
   showCustomer(form:any){

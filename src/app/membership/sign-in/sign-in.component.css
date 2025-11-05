@@ -1,0 +1,105 @@
+/* 🌸 Page Container */
+div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  margin-top: 0px; /* keeps below fixed header */
+  background-color: #fef6fb;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* 🌷 Login Card */
+form {
+  background: #ffffff;
+  padding: 40px 50px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  width: 360px;
+  text-align: left;
+}
+
+h1 {
+  color: #e84393;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* 🌺 Table Layout (optional for neat spacing) */
+table {
+  width: 100%;
+}
+
+td {
+  padding: 8px 0;
+  color: #555;
+  vertical-align: top;
+}
+
+/* 🌼 Inputs */
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: #e84393;
+}
+
+/* 🩷 Error Messages */
+small {
+  color: #e84393;
+  font-size: 12px;
+  display: block;
+  margin-top: 4px;
+}
+
+/* 🌸 Submit Button */
+button {
+  width: 100%;
+  background-color: #e84393;
+  color: white;
+  border: none;
+  padding: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #d63384;
+}
+
+button:disabled {
+  background-color: #f8b8d1;
+  cursor: not-allowed;
+}
+
+/* 🌹 Valid User Message */
+p {
+  color: green;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* 🌿 Responsive Design */
+@media (max-width: 480px) {
+  form {
+    width: 90%;
+    padding: 30px 20px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+}

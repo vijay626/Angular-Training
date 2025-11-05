@@ -1,0 +1,21 @@
+<header class="navbar">
+  <div class="navbar-brand">
+    🌸 Flower Bloom
+  </div>
+
+  <nav class="navbar-menu">
+    <a class="nav-item" routerLink="/home">Home</a>
+    <a class="nav-item" (click)="goToRegister()">Register</a>
+    <a class="nav-item" (click)="goToLogin()">Login</a>
+    <a class="nav-item" (click)="goToShop()">Shop</a>
+    <a class="nav-item" (click)="goContact()">Contact</a>
+    <a class="nav-item" (click)="goAbout()">About</a>
+    <a class="nav-item" (click)="goTocart()">Cart</a>
+
+    <span *ngIf="userName" class="welcome-text">
+      Welcome, <b>{{ userName }}</b>!
+    </span>
+    <button *ngIf="isLoggedIn" class="logout-btn" (click)="logout()">Logout</button>
+  </nav>
+</header>
+

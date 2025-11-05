@@ -1,0 +1,240 @@
+/* 🌼 Base Styles */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+  background-color: #fff;
+}
+
+/* 🌼 Header (Constant Across Pages) */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffe6ee;
+  padding: 15px 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: fixed;          /* ⬅️ keeps header fixed on top */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}
+
+header h1 {
+  color: #e91e63;
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+nav a,
+.login-btn {
+  background: none;
+  border: none;
+  color: #333;
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.login-btn:hover {
+  background-color: #e84393;
+  color: white;
+}
+nav a:hover {
+  color: #e91e63;
+}
+
+/* 🩷 Login Button */
+.login-btn {
+  background-color: #e84393;
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+
+.login-btn:hover {
+  background-color: #c2185b;
+}
+
+/* 🌸 Space below fixed header */
+main, .page-content, .hero, .about, .featured {
+  margin-top: 90px;  /* ⬅️ keeps content below the header */
+}
+
+/* 🌻 Hero Section */
+.hero {
+  background-image: url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6');
+  background-size: cover;
+  background-position: center;
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  position: relative;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.4);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h2 {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+.hero button {
+  background-color: #e84393;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  font-size: 16px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.hero button:hover {
+  background-color: #d63384;
+}
+
+/* 🌺 Featured Section */
+.featured {
+  padding: 50px 80px;
+  text-align: center;
+  background-color: #fff;
+}
+
+.featured h3 {
+  font-size: 32px;
+  margin-bottom: 20px;
+  color: #e84393;
+}
+
+.flower-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.flower-card {
+  background-color: #fef6fb;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
+}
+
+.flower-card:hover {
+  transform: translateY(-5px);
+}
+
+.flower-card img {
+  width: 100%;
+  border-radius: 10px;
+  height: 220px;
+  object-fit: cover;
+}
+
+.flower-card h4 {
+  color: #333;
+  margin: 10px 0 5px;
+}
+
+.flower-card p {
+  color: #777;
+  margin: 0;
+}
+
+/* 🌸 About Section */
+.about {
+  padding: 60px 80px;
+  background-color: #f8f3f9;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px;
+}
+
+.about img {
+  width: 400px;
+  border-radius: 15px;
+}
+
+.about-text {
+  flex: 1;
+}
+
+.about-text h3 {
+  color: #e84393;
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.about-text p {
+  color: #555;
+  line-height: 1.6;
+}
+
+/* 🌹 Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #e84393;
+  color: white;
+  font-size: 14px;
+}
+
+/* 🌿 Responsive Design */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+    padding: 10px 20px;
+  }
+
+  nav {
+    margin-top: 8px;
+  }
+
+  .about {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about img {
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .hero h2 {
+    font-size: 32px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+}

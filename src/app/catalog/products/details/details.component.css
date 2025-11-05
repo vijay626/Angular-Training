@@ -1,0 +1,95 @@
+/* 🌸 Page Container */
+div[ngIf="product"], 
+:host {
+  display: block;
+  max-width: 600px;
+  margin: 140px auto 40px;
+  padding: 30px;
+  background-color: #fef6fb;
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+}
+
+/* 🌺 Product Title */
+p strong {
+  display: block;
+  font-size: 24px;
+  color: #e84393;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+/* 🌼 Description */
+p {
+  color: #555;
+  font-size: 16px;
+  margin: 10px 0;
+}
+
+/* 🌸 Product Image */
+img {
+  border-radius: 15px;
+  margin: 15px 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* 🌻 Likes */
+p:last-of-type {
+  font-weight: 500;
+  color: #e84393;
+}
+
+/* 🌿 Counter Component */
+app-counter {
+  display: block;
+  margin: 10px auto;
+}
+
+/* 🩷 Buttons Section */
+.mt-3 {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+/* 🪷 Buttons Style */
+button {
+  background-color: #e84393;
+  border: none;
+  color: white;
+  padding: 8px 20px;
+  font-size: 14px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background-color: #d63384;
+  transform: translateY(-2px);
+}
+
+/* 🌼 Icon Spacing */
+button i {
+  margin-right: 5px;
+}
+
+/* 🌸 Responsive */
+@media (max-width: 768px) {
+  div[ngIf="product"] {
+    margin-top: 120px;
+    padding: 20px;
+  }
+
+  p strong {
+    font-size: 20px;
+  }
+
+  button {
+    width: 100%;
+  }
+}

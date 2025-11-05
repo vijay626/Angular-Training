@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Item as CartItem } from '../models/Item';
+import { Item as CartItem, Item } from '../models/Item';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { CartService } from '../cart.service';
@@ -14,7 +14,7 @@ import { CartService } from '../cart.service';
 })
 export class CartComponent {
  cartItems: CartItem[] = [];
-  totalPrice = 0;
+  totalAmount: number = 0;
 
   constructor(private cartService: CartService) {}
   ngOnInit(): void {
@@ -23,35 +23,55 @@ export class CartComponent {
 
   loadCart() {
     
-    this.totalPrice = this.cartService.getTotalPrice();
-    this.cartItems = this.cartService.getCartItems();
-    
-    
+    this.cartItems = this.cartService.getCart();
+    this.updateTotal();
+
   }
   // ✅ Update total price when quantity changes
   updateTotal(): void {
-    this.totalPrice = this.cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+     this.totalAmount = this.cartService.getTotalAmount();
     this.saveCart();
   }
+  
 
   removeItem(id: number): void {
-    this.cartItems = this.cartItems.filter(item => item.productId !== id);
+     this.cartService.removeFromCart(id);
+    this.loadCart();
+
     this.updateTotal();
   }
+
+
     updateQuantity(id: number, quantity: number): void {
     this.cartService.updateQuantity(id, quantity);
     this.loadCart();
   }
 
+  
   // ✅ Clear all items
   clearCart(): void {
     this.cartItems = [];
-    this.totalPrice = 0;
+    this.totalAmount = 0;
     sessionStorage.removeItem('cart');
   }
 
   // ✅ Save updated cart back to sessionStorage
   private saveCart(): void {
     sessionStorage.setItem('cart', JSON.stringify(this.cartItems));
+  }
+  increaseQuantity(item: Item) {
+    item.quantity += 1;
+    this.cartService.saveCart(this.cartItems);
+    this.updateTotal();
+  }
+
+  decreaseQuantity(item: Item) {
+    if (item.quantity > 1) {
+      item.quantity -= 1;
+      this.cartService.saveCart(this.cartItems);
+    } else {
+      this.removeItem(item.productId);
+    }
+    this.updateTotal();
   }
 }
