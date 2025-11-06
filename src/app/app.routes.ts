@@ -1,15 +1,15 @@
 import { Routes } from '@angular/router';
 import { SignInComponent } from './membership/sign-in/sign-in.component';
 import { ListComponent } from './catalog/products/list/list.component';
-import { AppComponent } from './app.component';
-import { HomeComponent } from './home/home.component';
-import { AboutComponent } from './about/about.component';
-import { ContactComponent } from './contact/contact.component';
+
 import { DetailsComponent } from './catalog/products/details/details.component';
 import { UpdateComponent } from './catalog/products/update/update.component';
 import { DeleteComponent } from './catalog/products/delete/delete.component';
 import { CartComponent } from './shopping-cart/cart/cart.component';
 import { RegisterComponent } from './membership/register/register.component';
+import { HomeComponent } from './dashboard/home/home.component';
+import { AboutComponent } from './dashboard/about/about.component';
+import { ContactComponent } from './dashboard/contact/contact.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'Home', pathMatch: 'full' },
