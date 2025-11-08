@@ -3,12 +3,14 @@ import { Item as CartItem, Item } from '../models/Item';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { CartService } from '../cart.service';
+import { Route, Router } from '@angular/router';
+import { SignInComponent } from '../../membership/sign-in/sign-in.component';
 
 
 @Component({
   selector: 'app-cart',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule,SignInComponent],
   templateUrl: './cart.component.html',
   styleUrl: './cart.component.css'
 })
@@ -16,7 +18,7 @@ export class CartComponent {
  cartItems: CartItem[] = [];
   totalAmount: number = 0;
 
-  constructor(private cartService: CartService) {}
+  constructor(private cartService: CartService,private router: Router) {}
   ngOnInit(): void {
     this.loadCart();
   }
@@ -32,6 +34,7 @@ export class CartComponent {
      this.totalAmount = this.cartService.getTotalAmount();
     this.saveCart();
   }
+  
   
 
   removeItem(id: number): void {
@@ -74,4 +77,20 @@ export class CartComponent {
     }
     this.updateTotal();
   }
+  goShopping() {
+      this.router.navigate(['/productlist']);
+  }
+  Login() {
+    
+    
+  }
+  Loginbeforeorder() {
+  const isLoggedIn = localStorage.getItem('isLoggedIn');
+  if (isLoggedIn === 'true') {
+    this.router.navigate(['/place-order']);
+  } else {
+    alert('Please log in to place your order.');
+    this.router.navigate(['/login']);
+  }
+}
 }

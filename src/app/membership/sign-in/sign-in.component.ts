@@ -26,15 +26,27 @@ export class SignInComponent {
 
  
 
-  onSubmit(form: any): void {
-   this.isValidUser=this.svc.validate(form.userEmail,form.userPassword);
-   if(this.isValidUser){ 
-    localStorage.setItem('isLoggedIn', 'true');
-    const userEmail = form.userEmail;
+ onSubmit(form: any): void {
+  const result = this.svc.validate(form.userEmail, form.userPassword);
 
-  // Simulate successful login
-  localStorage.setItem('loggedUser', userEmail);
-    this.router.navigate(['/productlist']);  }
-   else{ console.log("Invalid User !"); }   
+  if (result.success) {
+    // Store login flag
+    localStorage.setItem('isLoggedIn', 'true');
+    localStorage.setItem('loggedUser', form.userEmail);
+
+    // Already stored role inside service
+    console.log(`Logged in as: ${result.role}`);
+    this.router.navigate(['/productlist']);
+  } 
+  else {
+    console.log("Invalid User!");
+    alert('Invalid username or password');
+  }
+}
+
+  goToRegister()
+  {
+    this.router.navigate(['/register']);
+
   }
 }

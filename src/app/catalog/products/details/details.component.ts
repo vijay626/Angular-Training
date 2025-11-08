@@ -7,13 +7,22 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ProductService } from '../../product.service';
 import { Item } from '../../../shopping-cart/models/Item';
+import { animate, style, transition, trigger } from '@angular/animations';
 
 @Component({
   selector: 'app-details',
   standalone: true,
   imports: [CommonModule,CounterComponent,FormsModule],
   templateUrl: './details.component.html',
-  styleUrl: './details.component.css'
+  styleUrl: './details.component.css',
+  animations: [
+    trigger('fadeIn', [
+      transition(':enter', [
+        style({ opacity: 0, transform: 'translateY(20px)' }),
+        animate('600ms ease-out', style({ opacity: 1, transform: 'translateY(0)' })),
+      ]),
+    ]),
+  ],
 })
 export class DetailsComponent implements OnInit {
   @Input() product: Product | undefined;

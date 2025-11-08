@@ -16,12 +16,17 @@ import { CounterComponent } from '../counter/counter.component';
 })
 export class ListComponent implements OnInit {
   products: Product[] = [];
+  isAdmin: boolean = false;
   constructor(private productService: ProductService,private router: Router,private route: ActivatedRoute) {}
 
 
   ngOnInit() {
-    this.loadProducts();
-  }
+  this.loadProducts();
+  const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+  const role = localStorage.getItem('role');
+  this.isAdmin = isLoggedIn && role === 'admin';
+}
+
   
   loadProducts() {
      this.products=this.productService.getAll();
@@ -30,10 +35,24 @@ export class ListComponent implements OnInit {
     // Clear any stored login info (optional)
     localStorage.removeItem('isLoggedIn');
     this.router.navigate(['/Home']);
+    
   }
   goToProduct(id:number): void {
     this.router.navigate(['/details',id]);
     
   }
+  editProduct(id: number) {
+  if (this.isAdmin) {
+    this.router.navigate(['/edit', id]);  
+  }
+}
+
+deleteProduct(id: number) {
+  if (this.isAdmin && confirm('Are you sure you want to delete this product?')) {
+   // this.productService.deleteProduct(id);
+    this.loadProducts(); // refresh list
+  }
+}
+
 
 }

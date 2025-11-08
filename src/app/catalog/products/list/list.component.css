@@ -1,102 +1,180 @@
-/* 🌸 Page Container */
-.container {
-  margin-top: 120px; /* Keeps below the fixed header */
+/* 🌸 Background */
+.catalog-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #caf0f8, #00b4d8);
   font-family: 'Poppins', sans-serif;
-  color: #333;
-}
-
-/* 🌺 Page Heading */
-h2 {
+  padding: 50px 20px;
   text-align: center;
-  color: #e84393;
-  margin-bottom: 20px;
-  font-weight: 600;
+  animation: fadeInUp 0.8s ease-out;
 }
-
-/* 🌼 New Product Link */
-a {
-  display: inline-block;
-  margin: 0 auto;
-  background-color: #e84393;
-  color: white;
-  padding: 8px 20px;
-  border-radius: 25px;
-  text-decoration: none;
-  font-weight: 500;
-  transition: background-color 0.3s ease;
-  margin-left: 20px;
-}
-
-a:hover {
-  background-color: #d63384;
-  text-decoration: none;
-}
-
-/* 🌹 Product Cards */
-.card {
-  border: none;
-  border-radius: 15px;
-  background-color: #fef6fb;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  text-align: center;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-}
-
-/* 🌸 Product Image */
-.card img {
-  margin: 15px 0;
-  border-radius: 10px;
-  object-fit: cover;
-}
-
-/* 🌻 Product Title */
-.card-title {
-  color: #e84393;
-  font-size: 18px;
-  font-weight: 600;
-}
-
-/* 🌿 Product Details */
-.card-text {
-  color: #555;
-  font-size: 14px;
-  margin: 8px 0 12px;
-}
-
-/* 🩷 Details Button */
-button {
-  background-color: #e84393;
+.edit-btn {
+  background-color: #28a745; /* green */
   color: white;
   border: none;
-  padding: 8px 16px;
-  font-size: 14px;
-  border-radius: 20px;
+  padding: 8px 14px;
+  border-radius: 6px;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  font-weight: 500;
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
-button:hover {
-  background-color: #d63384;
+.edit-btn:hover {
+  background-color: #218838;
+  transform: scale(1.05);
 }
 
-/* 🌼 Responsive Design */
-@media (max-width: 768px) {
-  h2 {
-    font-size: 24px;
+.delete-btn {
+  background-color: #dc3545; /* red */
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin-left: 10px;
+}
+
+.delete-btn:hover {
+  background-color: #c82333;
+  transform: scale(1.05);
+}
+
+
+/* 🌺 Header */
+.catalog-container h2 {
+  color: #023e8a;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+/* 🌼 Create Button */
+.create-btn {
+  display: inline-block;
+  background-color: #0077b6;
+  color: white;
+  font-weight: 600;
+  border-radius: 25px;
+  padding: 10px 20px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.create-btn:hover {
+  background-color: #0096c7;
+  box-shadow: 0 0 10px #0096c7;
+}
+
+/* 🌊 Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+}
+
+/* 🩵 Product Card */
+.product-card {
+  background: #ffffffee;
+  border-radius: 16px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* 🌷 Image Wrapper */
+.image-wrapper {
+  width: 100%;
+  height: 220px;
+  background-color: #e3f2fd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 3px solid #00b4d8;
+}
+
+/* 🌹 Product Image Styling */
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* ensures proper fit without distortion */
+  border-radius: 12px;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.05); /* subtle zoom effect */
+}
+
+/* 🌻 Product Info */
+.product-info {
+  padding: 20px;
+  text-align: center;
+}
+
+.product-info h5 {
+  color: #03045e;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.likes {
+  color: #0077b6;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+/* 🪸 Details Button */
+.details-btn {
+  background-color: #0077b6;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 8px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.details-btn:hover {
+  background-color: #0096c7;
+  transform: scale(1.05);
+  box-shadow: 0 0 10px #0096c7;
+}
+
+/* 🌿 Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 🌼 Responsive */
+@media (max-width: 480px) {
+  .catalog-container {
+    padding: 30px 10px;
   }
 
-  a {
-    display: block;
-    margin: 10px auto;
-    text-align: center;
+  .product-image {
+    height: 180px;
   }
 
-  .card {
-    margin-bottom: 20px;
+  .create-btn {
+    padding: 8px 16px;
+    font-size: 14px;
   }
+
+
 }

@@ -1,1 +1,87 @@
-<p>update works!</p>
+<div class="container mt-4">
+  <h2 class="text-center mb-4">✏️ Edit Product</h2>
+
+  <form #editForm="ngForm" (ngSubmit)="onSubmit()" class="card p-4 shadow-sm">
+
+    <!-- Product Title -->
+    <div class="mb-3">
+      <label for="title" class="form-label">Product Title</label>
+      <input
+        type="text"
+        id="title"
+        class="form-control"
+        name="title"
+        required
+        [(ngModel)]="product.title"
+        placeholder="Enter product title"
+      />
+    </div>
+
+    <!-- Description -->
+    <div class="mb-3">
+      <label for="description" class="form-label">Description</label>
+      <textarea
+        id="description"
+        class="form-control"
+        name="description"
+        rows="3"
+        required
+        [(ngModel)]="product.description"
+        placeholder="Enter product description"
+      ></textarea>
+    </div>
+
+    <!-- Price -->
+    <div class="mb-3">
+      <label for="price" class="form-label">Price</label>
+      <input
+        type="number"
+        id="price"
+        class="form-control"
+        name="price"
+        required
+        min="1"
+        step="0.01"
+        [(ngModel)]="product.price"
+        placeholder="Enter product price"
+      />
+    </div>
+
+    <!-- Image URL -->
+    <div class="mb-3">
+      <label for="imageurl" class="form-label">Image URL</label>
+      <input
+        type="text"
+        id="imageurl"
+        class="form-control"
+        name="imageurl"
+        [(ngModel)]="product.imageurl"
+        placeholder="Paste image link"
+      />
+    </div>
+
+    <!-- Likes -->
+    <div class="mb-3">
+      <label for="likes" class="form-label">Likes</label>
+      <input
+        type="number"
+        id="likes"
+        class="form-control"
+        name="likes"
+        [(ngModel)]="product.likes"
+        min="0"
+        placeholder="Enter likes count"
+      />
+    </div>
+
+    <!-- Buttons -->
+    <button type="submit" class="btn btn-primary w-100">
+      💾 Update Product
+    </button>
+
+    <button type="button" class="btn btn-secondary w-100 mt-2" (click)="cancel()">
+      🔙 Back to Products
+    </button>
+
+  </form>
+</div>

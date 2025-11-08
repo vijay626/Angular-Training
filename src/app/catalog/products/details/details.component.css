@@ -1,95 +1,151 @@
-/* 🌸 Page Container */
-div[ngIf="product"], 
-:host {
-  display: block;
-  max-width: 600px;
-  margin: 140px auto 40px;
-  padding: 30px;
-  background-color: #fef6fb;
+/* ===== Container ===== */
+.details-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  background: #fffafc;
   border-radius: 20px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-  font-family: 'Poppins', sans-serif;
-  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
 }
 
-/* 🌺 Product Title */
-p strong {
-  display: block;
-  font-size: 24px;
-  color: #e84393;
-  margin-bottom: 10px;
-  font-weight: 600;
+/* ===== Card ===== */
+.details-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  background-color: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 1.5rem;
+  gap: 2rem;
 }
 
-/* 🌼 Description */
-p {
-  color: #555;
-  font-size: 16px;
-  margin: 10px 0;
-}
-
-/* 🌸 Product Image */
-img {
-  border-radius: 15px;
-  margin: 15px 0;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-}
-
-/* 🌻 Likes */
-p:last-of-type {
-  font-weight: 500;
-  color: #e84393;
-}
-
-/* 🌿 Counter Component */
-app-counter {
-  display: block;
-  margin: 10px auto;
-}
-
-/* 🩷 Buttons Section */
-.mt-3 {
-  margin-top: 20px;
+/* ===== Image Section ===== */
+.image-section {
+  flex: 1 1 40%;
   display: flex;
   justify-content: center;
-  gap: 15px;
+  align-items: center;
+}
+
+.product-image {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(255, 154, 162, 0.4);
+  transition: transform 0.3s ease;
+}
+
+.product-image:hover {
+  transform: scale(1.05);
+}
+
+/* ===== Info Section ===== */
+.info-section {
+  flex: 1 1 55%;
+  padding: 0.5rem 1rem;
+}
+
+.info-section h2 {
+  color: #b03060;
+  font-weight: 700;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.description {
+  color: #555;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.likes {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #444;
+  margin-bottom: 1rem;
+}
+
+/* ===== Counter Component ===== */
+app-counter {
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+/* ===== Buttons ===== */
+.button-group {
+  display: flex;
   flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1rem;
 }
 
-/* 🪷 Buttons Style */
-button {
-  background-color: #e84393;
+.btn {
+  padding: 0.6rem 1rem;
   border: none;
-  color: white;
-  padding: 8px 20px;
-  font-size: 14px;
   border-radius: 25px;
+  font-weight: 600;
+  font-size: 1rem;
   cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.2s ease;
+  transition: all 0.3s ease;
 }
 
-button:hover {
-  background-color: #d63384;
+/* Primary (Add to Cart) */
+.btn.primary {
+  background-color: #b03060;
+  color: white;
+}
+
+.btn.primary:hover {
+  background-color: #d44d7e;
   transform: translateY(-2px);
 }
 
-/* 🌼 Icon Spacing */
-button i {
-  margin-right: 5px;
+/* Secondary (Update) */
+.btn.secondary {
+  background-color: #6c757d;
+  color: white;
 }
 
-/* 🌸 Responsive */
+.btn.secondary:hover {
+  background-color: #5a6268;
+  transform: translateY(-2px);
+}
+
+/* Danger (Delete) */
+.btn.danger {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn.danger:hover {
+  background-color: #b02a37;
+  transform: translateY(-2px);
+}
+
+/* ===== Responsive ===== */
 @media (max-width: 768px) {
-  div[ngIf="product"] {
-    margin-top: 120px;
-    padding: 20px;
+  .details-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 
-  p strong {
-    font-size: 20px;
+  .product-image {
+    max-width: 250px;
   }
 
-  button {
-    width: 100%;
+  .info-section {
+    padding: 1rem 0;
+  }
+
+  .info-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .button-group {
+    justify-content: center;
   }
 }

@@ -36,13 +36,7 @@ export class ProductService {
    return this.products.find((p:any)=>{ return p.id ==id});
   }
 
-  update(product: Product): Product {
-    const index = this.products.findIndex(p => p.id === product.id);
-    if (index !== -1) {
-      this.products[index] = product;
-    }
-    return product;
-  }
+  
   
   delete(id: number): void {
     this.products = this.products.filter(p => p.id !== id);

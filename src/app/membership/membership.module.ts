@@ -9,4 +9,7 @@ import { RegisterComponent } from './register/register.component';
   imports: [CommonModule, FormsModule,SignInComponent, RegisterComponent],
   exports: [SignInComponent, RegisterComponent]
 })
-export class MembershipModule { }
+export class MembershipModule { 
+
+  
+}

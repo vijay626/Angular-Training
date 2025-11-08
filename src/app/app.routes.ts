@@ -10,6 +10,8 @@ import { RegisterComponent } from './membership/register/register.component';
 import { HomeComponent } from './dashboard/home/home.component';
 import { AboutComponent } from './dashboard/about/about.component';
 import { ContactComponent } from './dashboard/contact/contact.component';
+import { InsertComponent } from './catalog/products/insert/insert.component';
+import { authGuard } from './membership/auth.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'Home', pathMatch: 'full' },
@@ -21,9 +23,25 @@ export const routes: Routes = [
   {path: 'details/:id', component: DetailsComponent},///Paramterized Routing
   {path: 'lists/:id', component: DetailsComponent},
     {path: 'details/:id', component: DetailsComponent},///Paramterized Routing
-    {path: 'update/:id', component: UpdateComponent},
+    { path: 'edit/:id', component: UpdateComponent, canActivate: [authGuard] },
     {path: 'delete/:id', component: DeleteComponent},
     {path:'addtocart/:id',component:CartComponent},
     {path:'cart',component:CartComponent  },
     {path:'register',component:RegisterComponent  },
+    {
+  path: 'create',
+  component: InsertComponent,
+  canActivate: [authGuard]
+},
+{
+  path: 'edit/:id',
+  component: UpdateComponent,
+  canActivate: [authGuard]
+},
+{
+  path: 'place-order',
+  loadComponent: () =>
+    import('./shopping-cart/place-order/place-order.component')
+      .then(m => m.PlaceOrderComponent)
+}
 ];

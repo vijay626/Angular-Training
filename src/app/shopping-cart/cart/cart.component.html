@@ -29,13 +29,13 @@
     <p>Delivery Charges: <span class="free">FREE</span></p>
     <hr />
     <h4>Total Amount: <span>₹{{ totalAmount }}</span></h4>
-    <button class="checkout-btn">Place Order</button>
+    <button class="checkout-btn" (click)="Loginbeforeorder()">Place Order</button>
   </div>
 </div>
 
 <ng-template #emptyCart>
   <div class="empty">
     <h3>Your cart is empty 🛒</h3>
-    <a routerLink="/products">Go Shopping</a>
+    <a (click)="goShopping()" class="shop-link">Go Shopping</a>
   </div>
 </ng-template>

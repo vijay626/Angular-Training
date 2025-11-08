@@ -1,6 +1,9 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CounterComponent } from '../counter/counter.component';
+import { Product } from '../../models/product';
+import { ProductService } from '../../product.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-insert',
@@ -11,17 +14,23 @@ import { CounterComponent } from '../counter/counter.component';
 })
 export class InsertComponent {
 
-  product = {
+  product: Product = {
+    id: 0,
     title: '',
     description: '',
-    imageurl: '',
-    likes: 0
+    price: 0,
+    likes: 0,
+    imageurl: ''
   };
+  constructor(private productService: ProductService, private router: Router) {}
 
-  onSubmit(form: any) {
+  onSubmit(form: any): void {
     if (form.valid) {
-      console.log('Product Saved:', this.product);
-      // You can emit or call service to save product
+      this.productService.add(this.product);
+      alert('✅ Product added successfully!');
+      this.router.navigate(['/products']);
+    } else {
+      alert('⚠️ Please fill all required fields.');
     }
   }
 
