@@ -5,5 +5,7 @@ export interface Product {
     price: number;
     likes: number;
     imageurl: string;
+    discount?: number; 
+    stock?: number; 
   }
   

@@ -6,11 +6,13 @@ import { DetailsComponent } from '../details/details.component';
 import { ActivatedRoute, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { CartComponent } from '../../../shopping-cart/cart/cart.component';
 import { CounterComponent } from '../counter/counter.component';
+import { SharedModule } from '../../../shared/shared.module';
+
 
 @Component({
   selector: 'app-list',
   standalone: true,
-  imports: [CommonModule, DetailsComponent,CartComponent,RouterOutlet, RouterLink, CounterComponent],
+  imports: [CommonModule, DetailsComponent,CartComponent,RouterOutlet, RouterLink, CounterComponent,SharedModule],
   templateUrl: './list.component.html',
   styleUrl: './list.component.css'
 })

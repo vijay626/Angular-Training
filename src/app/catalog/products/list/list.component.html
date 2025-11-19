@@ -3,29 +3,52 @@
 
   <!-- Only show "New Product" to admin -->
   <a *ngIf="isAdmin" [routerLink]="['/create']" class="create-btn">
-  + New Product
-</a>
+    + New Product
+  </a>
 
   <div class="product-grid">
-    <div class="product-card" *ngFor="let product of products">
+    <div
+      class="product-card"
+      *ngFor="let product of products"
+      [appProductHighlight]="product"
+    >
+      <!-- discount ribbon -->
+      <div *ngIf="product.discount && product.discount > 0" class="discount-ribbon">
+        {{ product.discount }}% OFF
+      </div>
+
+      <!-- image -->
       <div class="image-wrapper">
         <img
           [src]="product.imageurl"
-          alt="{{ product.title }}"
+          [alt]="product.title"
           class="product-image"
         />
       </div>
 
+      <!-- details -->
       <div class="product-info">
         <h5>{{ product.title }}</h5>
-        <h5>Price: {{ product.price | currency:'INR':'symbol' }}</h5>
-        <p class="likes">❤️ Likes: {{ product.likes }}</p>
+        <p class="desc">{{ product.description }}</p>
+
+        <div class="meta">
+          <p class="price">
+            💰 Price:
+            {{ product.price | currency: 'INR' : 'symbol' }}
+          </p>
+          <p class="likes">❤️ Likes: {{ product.likes }}</p>
+        </div>
+
+        <p *ngIf="product.discount">Discount: {{ product.discount }}%</p>
+        <p *ngIf="product.stock === 0" class="out-of-stock">
+          ⚠️ Out of Stock
+        </p>
 
         <button class="details-btn" (click)="goToProduct(product.id)">
           View Details
         </button>
 
-        <!-- Admin-only buttons -->
+        <!-- Admin-only actions -->
         <div *ngIf="isAdmin" class="admin-actions">
           <button class="edit-btn" (click)="editProduct(product.id)">Edit</button>
           <button class="delete-btn" (click)="deleteProduct(product.id)">Delete</button>
